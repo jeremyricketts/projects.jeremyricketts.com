@@ -2,10 +2,75 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Jeremy Ricketts Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Jeremy Ricketts</title>
+  <meta name="description" content="Side projects, prototypes and experiments by Jeremy Ricketts.">
+  <style>
+    :root {
+      --bg: #f6f5f2; --card: #ffffff; --ink: #1c1d1f; --muted: #6b6f76; --line: #e6e3dd;
+      --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121315; --card: #1b1d20; --ink: #eceae6; --muted: #9a9ea5; --line: #2a2d31;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35); }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    main { max-width: 920px; margin: 0 auto; padding: 72px 24px 48px; }
+    header h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 750; }
+    header p { margin: 0; color: var(--muted); font-size: 18px; max-width: 34em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 48px; padding: 0; list-style: none; }
+    .card { display: flex; flex-direction: column; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px; text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+    .card:hover, .card:focus-visible { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 16px 36px rgba(0,0,0,.10); outline: none; }
+    .icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
+      background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+    .icon svg { width: 24px; height: 24px; }
+    .card h2 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.01em; }
+    .card p { margin: 0 0 18px; color: var(--muted); font-size: 15px; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--muted); }
+    footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
+    footer a { color: inherit; }
+  </style>
 </head>
 <body>
-  <h1>Welcome to Jeremy Ricketts' Projects</h1>
-  <p>This is the homepage for projects.jeremyricketts.com.</p>
+  <main>
+    <header>
+      <h1>Projects</h1>
+      <p>Side projects, prototypes and experiments by Jeremy Ricketts.</p>
+    </header>
+
+    <!-- Project list. Keep in sync with the project folders in this repo (see CLAUDE.md). -->
+    <ul class="grid">
+      <li>
+        <a class="card" href="/doggy-door/" style="--accent:#7a3cff">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg></div>
+          <h2>How the doggy door works</h2>
+          <p>A narrated 3D walkthrough of a HomeKit doggy door, from the ESP32 and wiring to the sliding panel.</p>
+          <div class="tags"><span>three.js</span><span>HomeKit</span><span>ESP32</span></div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="/cornhole/" style="--accent:#16a34a">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="8.5" r="2.5"/><path d="M8 15h8M8 18h5"/></svg></div>
+          <h2>Cornhole Scorer</h2>
+          <p>A phone-friendly scorekeeper for cornhole games.</p>
+          <div class="tags"><span>Web app</span><span>Mobile</span></div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="/2sv-prototype/" style="--accent:#2563eb">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h2>Two-Step Verification prototype</h2>
+          <p>A prototype of requiring two-step verification for organization admins.</p>
+          <div class="tags"><span>React</span><span>Prototype</span></div>
+        </a>
+      </li>
+    </ul>
+
+    <footer><a href="https://jeremyricketts.com">jeremyricketts.com</a></footer>
+  </main>
 </body>
 </html>
