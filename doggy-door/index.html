@@ -13,53 +13,54 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-#wrap{display:flex;flex-direction:column;align-items:center;min-height:100%}
-#stage{position:relative;width:min(100vw,calc((100vh - 118px)*16/9));aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:#0f1318}
-body.rec #stage{width:min(100vw,calc(100vh*16/9))}
+#wrap{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#stage{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;container-type:size;background:#0f1318}
+/* --u is 1% of the width of the biggest 16:9 box that fits the stage, so text and cards keep their size whatever the window shape */
+:root{--u:min(1cqw,1.7778cqh)}
 body.rec #bar,body.rec #nav{display:none}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block}
 #labels{position:absolute;inset:0;pointer-events:none}
-.lab{position:absolute;left:0;top:0;white-space:nowrap;font-size:1.05cqw;font-weight:600;will-change:transform,opacity}
-.lab i{position:absolute;left:-.32cqw;top:-.32cqw;width:.64cqw;height:.64cqw;border-radius:50%;background:#fff;box-shadow:0 0 0 .18cqw rgba(0,0,0,.45)}
-.lab b{position:absolute;left:0;top:0;width:2.2cqw;height:1px;background:rgba(255,255,255,.8);transform-origin:0 0;transform:rotate(-35deg)}
-.lab span{position:absolute;left:1.7cqw;top:-2.7cqw;background:rgba(10,13,18,.86);border:1px solid rgba(255,255,255,.16);padding:.25cqw .6cqw;border-radius:.4cqw;color:#fff}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;font-size:calc(1.05*var(--u));font-weight:600;will-change:transform,opacity}
+.lab i{position:absolute;left:calc(-.32*var(--u));top:calc(-.32*var(--u));width:calc(.64*var(--u));height:calc(.64*var(--u));border-radius:50%;background:#fff;box-shadow:0 0 0 calc(.18*var(--u)) rgba(0,0,0,.45)}
+.lab b{position:absolute;left:0;top:0;width:calc(2.2*var(--u));height:1px;background:rgba(255,255,255,.8);transform-origin:0 0;transform:rotate(-35deg)}
+.lab span{position:absolute;left:calc(1.7*var(--u));top:calc(-2.7*var(--u));background:rgba(10,13,18,.86);border:1px solid rgba(255,255,255,.16);padding:calc(.25*var(--u)) calc(.6*var(--u));border-radius:calc(.4*var(--u));color:#fff}
 .lab.l b{transform:rotate(-145deg)}
-.lab.l span{left:auto;right:1.7cqw}
+.lab.l span{left:auto;right:calc(1.7*var(--u))}
 .lab.d b{transform:rotate(35deg)}
-.lab.d span{top:1.1cqw}
+.lab.d span{top:calc(1.1*var(--u))}
 .lab.l.d b{transform:rotate(145deg)}
-#chap{position:absolute;left:2cqw;top:1.8cqw;font-size:1.15cqw;color:#c9d2dc;font-weight:600;background:var(--card);padding:.35cqw .9cqw;border-radius:2cqw}
+#chap{position:absolute;left:calc(2*var(--u));top:calc(1.8*var(--u));font-size:calc(1.15*var(--u));color:#c9d2dc;font-weight:600;background:var(--card);padding:calc(.35*var(--u)) calc(.9*var(--u));border-radius:calc(2*var(--u))}
 #chap strong{color:#fff;font-weight:800}
-#cap{position:absolute;left:2cqw;bottom:2cqw;max-width:34cqw;background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:1cqw;padding:1.3cqw 1.5cqw 1.1cqw;backdrop-filter:blur(6px);font-size:1.22cqw;line-height:1.38}
-#cap h2{margin:0;font-size:2.05cqw;line-height:1.08;font-weight:800}
-#cap .m{color:#cfd6de;font-weight:600;margin:.4cqw 0 0;font-size:1.3cqw}
-#cap .r{display:grid;grid-template-columns:5.6cqw 1fr;gap:.8cqw;padding:.45cqw 0;border-top:1px solid rgba(255,255,255,.09);transition:opacity .3s}
+#cap{position:absolute;left:calc(2*var(--u));bottom:calc(2*var(--u));max-width:calc(34*var(--u));background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:calc(1*var(--u));padding:calc(1.3*var(--u)) calc(1.5*var(--u)) calc(1.1*var(--u));backdrop-filter:blur(6px);font-size:calc(1.22*var(--u));line-height:1.38}
+#cap h2{margin:0;font-size:calc(2.05*var(--u));line-height:1.08;font-weight:800}
+#cap .m{color:#cfd6de;font-weight:600;margin:calc(.4*var(--u)) 0 0;font-size:calc(1.3*var(--u))}
+#cap .r{display:grid;grid-template-columns:calc(5.6*var(--u)) 1fr;gap:calc(.8*var(--u));padding:calc(.45*var(--u)) 0;border-top:1px solid rgba(255,255,255,.09);transition:opacity .3s}
 #cap .r b{color:var(--muted);font-weight:600}
-#cap .r.s{grid-template-columns:2cqw 1fr}
-#cap .r.s b{width:1.6cqw;height:1.6cqw;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font-size:.95cqw}
+#cap .r.s{grid-template-columns:calc(2*var(--u)) 1fr}
+#cap .r.s b{width:calc(1.6*var(--u));height:calc(1.6*var(--u));border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font-size:calc(.95*var(--u))}
 #cap .r.on b{background:var(--acc);color:#04121f}
 #title{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
-#title h1{margin:0;font-size:6.4cqw;line-height:1.02;font-weight:800;letter-spacing:-.02em;text-shadow:0 .3cqw 2cqw rgba(0,0,0,.5)}
-#title p{margin:.8cqw 0 0;font-size:1.8cqw;color:#d6dde6;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.6)}
-#bubble{position:absolute;left:50%;top:3cqw;transform:translateX(-50%);background:#fff;color:#0b0e12;font-weight:800;font-size:1.9cqw;padding:.9cqw 1.8cqw;border-radius:3cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.4);white-space:nowrap;opacity:0}
-#bubble small{display:block;font-weight:600;font-size:1.05cqw;color:#59636f}
-#tile{position:absolute;right:2cqw;top:2cqw;width:15cqw;background:rgba(245,247,250,.95);color:#111;border-radius:1.3cqw;padding:1cqw 1.1cqw;opacity:0;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.35)}
-#tile .ic{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#e9edf2;display:grid;place-items:center;margin-bottom:.6cqw}
-#tile .ic svg{width:1.7cqw;height:1.7cqw}
-#tile .n{font-weight:800;font-size:1.2cqw;line-height:1.15}
-#tile .s{font-size:1.05cqw;color:#5d6773;font-weight:600}
+#title h1{margin:0;font-size:calc(6.4*var(--u));line-height:1.02;font-weight:800;letter-spacing:-.02em;text-shadow:0 calc(.3*var(--u)) calc(2*var(--u)) rgba(0,0,0,.5)}
+#title p{margin:calc(.8*var(--u)) 0 0;font-size:calc(1.8*var(--u));color:#d6dde6;text-shadow:0 calc(.2*var(--u)) calc(1*var(--u)) rgba(0,0,0,.6)}
+#bubble{position:absolute;left:50%;top:calc(3*var(--u));transform:translateX(-50%);background:#fff;color:#0b0e12;font-weight:800;font-size:calc(1.9*var(--u));padding:calc(.9*var(--u)) calc(1.8*var(--u));border-radius:calc(3*var(--u));box-shadow:0 calc(1*var(--u)) calc(3*var(--u)) rgba(0,0,0,.4);white-space:nowrap;opacity:0}
+#bubble small{display:block;font-weight:600;font-size:calc(1.05*var(--u));color:#59636f}
+#tile{position:absolute;right:calc(2*var(--u));top:calc(2*var(--u));width:calc(15*var(--u));background:rgba(245,247,250,.95);color:#111;border-radius:calc(1.3*var(--u));padding:calc(1*var(--u)) calc(1.1*var(--u));opacity:0;box-shadow:0 calc(.6*var(--u)) calc(2*var(--u)) rgba(0,0,0,.35)}
+#tile .ic{width:calc(2.6*var(--u));height:calc(2.6*var(--u));border-radius:50%;background:#e9edf2;display:grid;place-items:center;margin-bottom:calc(.6*var(--u))}
+#tile .ic svg{width:calc(1.7*var(--u));height:calc(1.7*var(--u))}
+#tile .n{font-weight:800;font-size:calc(1.2*var(--u));line-height:1.15}
+#tile .s{font-size:calc(1.05*var(--u));color:#5d6773;font-weight:600}
 #tile.warn .s{color:#d9480f}
 #tile.on{background:#fff}
-#diagram{position:absolute;inset:0;display:grid;place-content:center;gap:1.4cqw;padding:3cqw 5cqw;background:rgba(9,12,16,.86);opacity:0;pointer-events:none}
-#diagram h2{margin:0 0 .6cqw;font-size:2.8cqw;line-height:1.05;font-weight:800;text-align:center}
-.lane{display:flex;align-items:center;flex-wrap:wrap;gap:.5cqw}
-.lane>b{width:9cqw;color:var(--muted);font-weight:600;font-size:1.15cqw}
-.chip{padding:.45cqw .8cqw;border-radius:.6cqw;font-weight:700;font-size:1.15cqw;background:#1b222b;border:1px solid rgba(255,255,255,.14)}
+#diagram{position:absolute;inset:0;display:grid;place-content:center;gap:calc(1.4*var(--u));padding:calc(3*var(--u)) calc(5*var(--u));background:rgba(9,12,16,.86);opacity:0;pointer-events:none}
+#diagram h2{margin:0 0 calc(.6*var(--u));font-size:calc(2.8*var(--u));line-height:1.05;font-weight:800;text-align:center}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:calc(.5*var(--u))}
+.lane>b{width:calc(9*var(--u));color:var(--muted);font-weight:600;font-size:calc(1.15*var(--u))}
+.chip{padding:calc(.45*var(--u)) calc(.8*var(--u));border-radius:calc(.6*var(--u));font-weight:700;font-size:calc(1.15*var(--u));background:#1b222b;border:1px solid rgba(255,255,255,.14)}
 .chip.p{border-color:#a066ff}.chip.f{border-color:#2fcf6a}.chip.s{border-color:#4da3ff}
-.ar{color:var(--muted);font-size:1.2cqw}
+.ar{color:var(--muted);font-size:calc(1.2*var(--u))}
 #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
-#loading{position:absolute;inset:0;display:grid;place-content:center;color:var(--muted);font-weight:600;font-size:1.4cqw}
-#bar{width:min(100vw,calc((100vh - 118px)*16/9));display:flex;align-items:center;gap:12px;padding:10px 12px;background:#12161c}
+#loading{position:absolute;inset:0;display:grid;place-content:center;color:var(--muted);font-weight:600;font-size:calc(1.4*var(--u))}
+#bar{width:100%;flex:none;display:flex;align-items:center;gap:12px;padding:10px 12px;background:#12161c}
 #bar button{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#04121f;font-size:18px;cursor:pointer;flex:none;display:grid;place-items:center}
 #bar .tog{width:auto;border-radius:22px;padding:0 14px;font:700 14px Figtree,system-ui,sans-serif;background:#26303b;color:var(--ink)}
 #bar button:focus-visible,#nav button:focus-visible,#scrub:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -68,13 +69,28 @@ body.rec #bar,body.rec #nav{display:none}
 #scrub{width:100%;accent-color:var(--acc);height:44px;margin:0}
 #ticks{position:absolute;inset:auto 0 6px 0;height:6px;pointer-events:none}
 #ticks i{position:absolute;width:2px;height:6px;background:rgba(255,255,255,.35)}
-#nav{width:min(100vw,calc((100vh - 118px)*16/9));display:flex;gap:6px;overflow-x:auto;padding:0 12px 12px;background:#12161c;scroll-snap-type:x mandatory}
+#nav{width:100%;flex:none;display:flex;gap:6px;overflow-x:auto;padding:0 12px 12px;background:#12161c;scroll-snap-type:x mandatory}
 #nav button{flex:none;scroll-snap-align:start;border:1px solid rgba(255,255,255,.14);background:#1a2028;color:var(--ink);border-radius:20px;padding:6px 12px;font:600 13px Figtree,system-ui,sans-serif;cursor:pointer;min-height:32px}
 #nav button.cur{background:var(--acc);color:#04121f;border-color:var(--acc)}
-@media (prefers-reduced-motion:reduce){#cap .r{transition:none}}
+/* cover: poster frame + title + big play button, shown until the first play */
+body.cover #cap,body.cover #chap,body.cover #bubble,body.cover #tile,body.cover #labels,body.cover #title,body.cover #diagram{visibility:hidden}
+#cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(4*var(--u)) calc(8*var(--u));cursor:pointer;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(8,11,15,.6),rgba(8,11,15,.88)),linear-gradient(to top,rgba(8,11,15,.75),rgba(8,11,15,0) 40%);transition:opacity .35s}
+#cover.gone{opacity:0;pointer-events:none}
+#cover h1{margin:0;font-size:calc(5.6*var(--u));line-height:1.02;font-weight:800;letter-spacing:-.02em;text-shadow:0 calc(.3*var(--u)) calc(2*var(--u)) rgba(0,0,0,.6)}
+#cover .big{position:relative;margin-top:calc(2.6*var(--u));width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;border:0;background:var(--acc);color:#04121f;display:grid;place-items:center;cursor:pointer;box-shadow:0 calc(1*var(--u)) calc(3*var(--u)) rgba(0,0,0,.5),0 0 0 calc(.6*var(--u)) rgba(77,163,255,.22);transition:transform .15s,box-shadow .15s}
+#cover .big svg{width:calc(3.6*var(--u));height:calc(3.6*var(--u));margin-left:calc(.5*var(--u))}
+#cover .big::after{content:"";position:absolute;inset:calc(-.6*var(--u));border-radius:50%;border:calc(.25*var(--u)) solid rgba(77,163,255,.55);animation:pulse 2.2s ease-out infinite}
+#cover:hover .big{transform:scale(1.06);box-shadow:0 calc(1.2*var(--u)) calc(3.4*var(--u)) rgba(0,0,0,.55),0 0 0 calc(.9*var(--u)) rgba(77,163,255,.28)}
+#cover .big:focus-visible{outline:calc(.3*var(--u)) solid #fff;outline-offset:calc(.5*var(--u))}
+#cover .meta{margin-top:calc(1.8*var(--u));display:flex;gap:calc(1.2*var(--u));align-items:center;font-size:calc(1.3*var(--u));font-weight:600;color:#c9d2dc}
+#cover .meta i{width:calc(.4*var(--u));height:calc(.4*var(--u));border-radius:50%;background:#6b7785}
+#cover .len{position:absolute;right:calc(2*var(--u));bottom:calc(2*var(--u));background:rgba(0,0,0,.78);color:#fff;font-weight:800;font-size:calc(1.25*var(--u));padding:calc(.3*var(--u)) calc(.7*var(--u));border-radius:calc(.5*var(--u));font-variant-numeric:tabular-nums}
+@keyframes pulse{from{transform:scale(1);opacity:1}to{transform:scale(1.45);opacity:0}}
+@media (max-width:700px){#cover h1{font-size:calc(7*var(--u))}#cover .big{width:calc(13*var(--u));height:calc(13*var(--u))}#cover .big svg{width:calc(5*var(--u));height:calc(5*var(--u))}#cover .meta{font-size:calc(2.4*var(--u))}#cover .len{font-size:calc(2.2*var(--u))}}
+@media (prefers-reduced-motion:reduce){#cap .r{transition:none}#cover .big::after{animation:none}#cover{transition:none}}
 </style>
 </head>
-<body>
+<body class="cover">
 <div id="wrap">
   <div id="stage">
     <canvas id="c"></canvas>
@@ -93,6 +109,12 @@ body.rec #bar,body.rec #nav{display:none}
     </div>
     <div id="fade"></div>
     <div id="loading">Loading the 3D scene…</div>
+    <div id="cover">
+      <h1>How the Doggy Door Works</h1>
+      <button class="big" id="bigplay" aria-label="Play the video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></button>
+      <div class="meta"><span id="cvlen">2:03</span><i></i><span id="cvch">14 chapters</span><i></i><span>Narrated</span></div>
+      <span class="len" id="cvbadge">2:03</span>
+    </div>
   </div>
   <div id="bar">
     <button id="play" aria-label="Play or pause">▶</button>
@@ -943,7 +965,7 @@ function renderAt(t){
     for (const x of BUBBLES) if (t >= x[0] && t < x[1]) on = x;
     const fast = (t > at('open',1.5) && t < at('open',5.5)) || (t > at('open',9.4) && t < at('open',11)) || (t > at('safe',1) && t < at('safe',6));
     if (on) { if (b.dataset.t !== on[2]) { b.dataset.t = on[2]; b.innerHTML = '<span></span><small></small>'; b.firstChild.textContent = on[2]; b.lastChild.textContent = on[3]; b.style.fontSize = ''; } b.style.opacity = Math.min(ss((t-on[0]-.2)/.4), ss((on[1]-t)/.4)); }
-    else if (fast) { if (b.dataset.t !== 'fast') { b.dataset.t = 'fast'; b.innerHTML = '<span>Shown sped up</span><small>A full stroke takes about 22 seconds</small>'; b.style.fontSize = '1.3cqw'; } b.style.opacity = .92; }
+    else if (fast) { if (b.dataset.t !== 'fast') { b.dataset.t = 'fast'; b.innerHTML = '<span>Shown sped up</span><small>A full stroke takes about 22 seconds</small>'; b.style.fontSize = 'calc(1.3*var(--u))'; } b.style.opacity = .92; }
     else b.style.opacity = 0; }
   { const tl = $('tile'); const s0 = at('install',1), s1 = at('outro',.5); tl.style.opacity = (t >= s0 && t < s1) ? Math.min(ss((t-s0)/.6), ss((s1-t)/.4)) : 0;
     const [st, lv] = tileState(t); tl.querySelector('.s').textContent = st; tl.classList.toggle('on', lv===1); tl.classList.toggle('warn', lv===2); }
@@ -954,7 +976,7 @@ function renderAt(t){
     if (t > DUR - 5) fo = Math.max(fo, ss((t - (DUR - 5))/5));
     $('fade').style.opacity = fo; }
   const stg = $('stage'); const w = stg.clientWidth, h = stg.clientHeight;
-  if (renderer.domElement.width !== Math.round(w*renderer.getPixelRatio()) || renderer.domElement.height !== Math.round(h*renderer.getPixelRatio())) { renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+  if (renderer.domElement.width !== Math.round(w*renderer.getPixelRatio()) || renderer.domElement.height !== Math.round(h*renderer.getPixelRatio())) { renderer.setSize(w, h, false); camera.aspect = w/h; camera.fov = w/h < 16/9 ? 2*Math.atan(Math.tan(16*Math.PI/180)*(16/9)/(w/h))*180/Math.PI : 32; camera.updateProjectionMatrix(); }
   const vo = c.h ? co : 0; camera.setViewOffset(w, h, -w*.08*vo, 0, w, h);
   renderer.render(scene, camera);
   updateLabels(t, w, h);
@@ -963,17 +985,25 @@ function renderAt(t){
 
 /* ---------------- player ---------------- */
 let T = 0, playing = false, last = null;
+// Cover: show a poster frame (everything wired up on the bench) until the first play, scrub or chapter jump.
+const POSTER_T = at('two', 6);
+let covered = !REC;
+const cover = $('cover');
+if (!covered) { cover.remove(); document.body.classList.remove('cover'); }
+function uncover(){ if (!covered) return; covered = false; document.body.classList.remove('cover'); cover.classList.add('gone'); setTimeout(()=>cover.remove(), 400); }
 const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const nav = $('nav');
 nav.innerHTML = CH.map((c,i)=>`<button data-i="${i}"></button>`).join('');
-[...nav.children].forEach((b,i)=>{ b.textContent = CH[i].name; b.addEventListener('click', ()=>{ T = CH[i].t0 + .01; renderAt(T); syncAudio(); syncUI(); }); });
+[...nav.children].forEach((b,i)=>{ b.textContent = CH[i].name; b.addEventListener('click', ()=>{ uncover(); T = CH[i].t0 + .01; renderAt(T); syncAudio(); syncUI(); }); });
 $('ticks').innerHTML = CH.slice(1).map(c=>`<i style="left:${(c.t0/DUR*100).toFixed(2)}%"></i>`).join('');
 function syncUI(){ $('scrub').value = Math.round(T/DUR*1000); $('time').textContent = `${fmt(T)} / ${fmt(DUR)}`; $('play').textContent = playing ? '❚❚' : '▶'; $('voice').textContent = voiceOn ? VOICES[vIdx].n : 'Sound off'; const c = chapterAt(T); [...nav.children].forEach((b,i)=>b.classList.toggle('cur', i===c.i)); }
-$('play').addEventListener('click', ()=>{ if (T >= DUR) T = 0; playing = !playing; last = null; syncAudio(); syncUI(); });
+$('play').addEventListener('click', ()=>{ if (covered) { uncover(); T = 0; renderAt(0); } if (T >= DUR) T = 0; playing = !playing; last = null; syncAudio(); syncUI(); });
 $('voice').addEventListener('click', ()=>{ if (!voiceOn) { voiceOn = true; vIdx = 0; } else if (vIdx < VOICES.length-1) vIdx++; else voiceOn = false; au.pause(); if (voiceOn && !au.src.endsWith(VOICES[vIdx].src)) au.src = VOICES[vIdx].src; syncAudio(); syncUI(); });
-$('scrub').addEventListener('input', e=>{ T = e.target.value/1000*DUR; renderAt(T); syncAudio(); syncUI(); });
-addEventListener('keydown', e=>{ if (e.target.tagName==='INPUT' && e.key!==' ') return; if (e.key===' ') { e.preventDefault(); $('play').click(); } if (e.key==='ArrowRight') { T=Math.min(DUR,T+5); renderAt(T); syncAudio(); syncUI(); } if (e.key==='ArrowLeft') { T=Math.max(0,T-5); renderAt(T); syncAudio(); syncUI(); } });
-addEventListener('resize', ()=>renderAt(T));
+$('scrub').addEventListener('input', e=>{ uncover(); T = e.target.value/1000*DUR; renderAt(T); syncAudio(); syncUI(); });
+addEventListener('keydown', e=>{ if (e.target.tagName==='INPUT' && e.key!==' ') return; if (e.key===' ') { e.preventDefault(); $('play').click(); } if (e.key==='ArrowRight') { uncover(); T=Math.min(DUR,T+5); renderAt(T); syncAudio(); syncUI(); } if (e.key==='ArrowLeft') { uncover(); T=Math.max(0,T-5); renderAt(T); syncAudio(); syncUI(); } });
+addEventListener('resize', ()=>renderAt(covered ? POSTER_T : T));
+if (covered) { cover.addEventListener('click', e=>{ if (!e.target.closest('#bigplay')) $('play').click(); }); $('bigplay').addEventListener('click', ()=>$('play').click());
+  $('cvlen').textContent = $('cvbadge').textContent = fmt(DUR); $('cvch').textContent = `${CH.length} chapters`; }
 function loop(now){
   if (playing) {
     const audioClock = voiceOn && !au.paused && au.readyState >= 2 && Math.abs(au.currentTime - T) < .3;
@@ -986,7 +1016,7 @@ function loop(now){
 }
 window.__DUR = DUR; window.__renderAt = renderAt; window.__chapters = CH.map(c=>({ name:c.name, t0:c.t0, say:c.say }));
 window.__T = () => T;
-document.fonts.ready.then(()=>{ $('loading').remove(); renderAt(0); syncUI(); if (!REC) requestAnimationFrame(loop); window.__ready = true; });
+document.fonts.ready.then(()=>{ $('loading').remove(); renderAt(covered ? POSTER_T : 0); syncUI(); if (!REC) requestAnimationFrame(loop); window.__ready = true; });
 }
 </script>
 </body>
